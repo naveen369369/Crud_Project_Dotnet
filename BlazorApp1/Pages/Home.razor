@@ -1,0 +1,27 @@
+﻿@page "/"
+@using User.DTOs
+@using System.Linq
+@inject IJSRuntime jsRuntime
+
+<input type="text" placeholder="Enter UserName" @bind="username" />
+<input type="email" placeholder="email" @bind="email" />
+<input type="password" placeholder="password" @bind="password" />
+
+<button @onclick="AddUserDetails">Add UserDetails</button>
+<button @onclick="add">Alert</button>
+
+@if (users == null)
+{
+    <p>No data available</p>
+}
+ else
+{
+    <br />
+    <hr />
+
+    <p>Username: @users.UserName</p>
+
+    <p>Email: @users.Email</p>
+
+    <hr />
+}
